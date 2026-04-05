@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exam-pipeline.local/schemas/exam_paper.schema.json",
+  "title": "ExamPaper",
+  "type": "object",
+  "required": ["paper_meta", "parts"],
+  "properties": {
+    "paper_meta": {
+      "type": "object",
+      "required": ["source_file", "run_id", "created_at"],
+      "properties": {
+        "source_file": {"type": "string"},
+        "run_id": {"type": "string"},
+        "created_at": {"type": "string"},
+        "engine": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["part_id", "title", "raw_text", "sections", "questions"],
+        "properties": {
+          "part_id": {"type": "string", "enum": ["I", "II", "III", "IV"]},
+          "title": {"type": "string"},
+          "raw_text": {"type": "string"},
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "raw_text"],
+              "properties": {
+                "name": {"type": "string"},
+                "raw_text": {"type": "string"}
+              },
+              "additionalProperties": true
+            }
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["number", "stem", "options"],
+              "properties": {
+                "number": {"type": "integer", "minimum": 1},
+                "stem": {"type": "string"},
+                "source_part": {"type": "string"},
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["label", "text"],
+                    "properties": {
+                      "label": {"type": "string", "enum": ["A", "B", "C", "D"]},
+                      "text": {"type": "string"}
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

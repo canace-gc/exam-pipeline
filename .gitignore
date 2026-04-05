@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Runtime outputs
+result/runs/
+result/first/
+outputs/
+
+# OS / editor
+.DS_Store
+Thumbs.db

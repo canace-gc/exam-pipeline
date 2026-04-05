@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "updated_at": "",
+  "drop_patterns": [
+    {
+      "pattern": "^\\[\\[PAGE_BREAK:\\d+\\]\\]$",
+      "boundary_only": true,
+      "count": 1,
+      "examples": [
+        "[[PAGE_BREAK:1]]"
+      ]
+    }
+  ],
+  "replace_patterns": [
+    {
+      "from": "Part [",
+      "to": "Part I",
+      "count": 1
+    },
+    {
+      "from": "Jn ",
+      "to": "In ",
+      "count": 1
+    }
+  ],
+  "threshold_profiles": {
+    "low": {"boundary_alnum_limit": 3, "boundary_conf_limit": 55, "boundary_zone_px": 50},
+    "normal": {"boundary_alnum_limit": 8, "boundary_conf_limit": 75, "boundary_zone_px": 70},
+    "aggressive": {"boundary_alnum_limit": 14, "boundary_conf_limit": 88, "boundary_zone_px": 95}
+  },
+  "stats": {
+    "runs": 0,
+    "last_removed_lines": 0
+  }
+}

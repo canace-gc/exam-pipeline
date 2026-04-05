@@ -1,0 +1,29 @@
+{
+  "template_meta": {
+    "template_id": "cet6_exam_pipeline_v1",
+    "version": "1.0.0",
+    "description": "CET-6 style parsing template (structure + split logic)."
+  },
+  "part_split_logic": {
+    "ordered_parts": [
+      {"part_id": "I", "title": "Writing", "start_regex": "^\\s*Part\\s+I\\s+Writing\\b.*$"},
+      {"part_id": "II", "title": "Listening Comprehension", "start_regex": "^\\s*Part\\s+II\\s+Listening\\s*Comprehension\\b.*$"},
+      {"part_id": "III", "title": "Reading Comprehension", "start_regex": "^\\s*Part\\s+III\\s+Reading\\s*Comprehension\\b.*$"},
+      {"part_id": "IV", "title": "Translation", "start_regex": "^\\s*Part\\s+IV\\s+Translation\\b.*$"}
+    ],
+    "drop_text_before_part_i": true
+  },
+  "section_split_logic": {
+    "Part II": {"section_headers": ["Section A", "Section B", "Section C"]},
+    "Part III": {"section_headers": ["Section A", "Section B", "Section C"]}
+  },
+  "question_split_logic": {
+    "question_start_regex": "^\\s*(\\d{1,3})[\\.,:、]\\s*(.*)$",
+    "option_inline_regex": "([A-D])[\\)\\.:、]\\s*([^A-D]*?)(?=(?:\\s+[A-D][\\)\\.:、]\\s*)|$)",
+    "expected_options": ["A", "B", "C", "D"]
+  },
+  "learning_hooks": {
+    "rules_file": "rules/learned_rules.json",
+    "learnable_blocks": ["drop_patterns", "replace_patterns", "threshold_profiles"]
+  }
+}
